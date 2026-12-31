@@ -1,0 +1,23 @@
+# Showcase-only: never commit a working checkout or raw research exports
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.parquet
+*.zip
+*.7z
+*.log
+*.pyc
+__pycache__/
+private/
+secrets/
+datasets/
+checkpoints/
+outputs/
+node_modules/

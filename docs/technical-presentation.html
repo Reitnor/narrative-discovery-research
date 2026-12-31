@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Narrative Discovery Research — Technical Overview</title>
+<style>
+:root{--bg:#0a1217;--panel:#111e24;--fg:#f4f7f4;--muted:#a6b9b8;--green:#a4f2cc;--line:#2d454a;--max:1160px}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:var(--green)} .nav{position:sticky;top:0;background:#0a1217ef;border-bottom:1px solid var(--line);z-index:5;display:flex;align-items:center;gap:18px;padding:12px max(24px,calc((100vw - var(--max))/2));white-space:nowrap;overflow-x:auto;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}.nav strong{color:var(--green);margin-right:auto}
+.slide{max-width:var(--max);margin:0 auto;min-height:640px;padding:78px 34px 48px;position:relative;border-bottom:1px solid var(--line);scroll-margin-top:50px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:bold}.num{position:absolute;right:34px;top:48px;color:var(--muted);font-size:12px;letter-spacing:.12em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,7vw,84px);letter-spacing:-.06em;line-height:1.02}h2{font-size:clamp(30px,4.6vw,53px);letter-spacing:-.04em;line-height:1.1;max-width:1000px}h3{font-size:20px;line-height:1.2}.lead{font-size:21px;max-width:840px;color:#c5d5d0}.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}.green{color:var(--green)}.hero{display:block;max-width:100%;border-radius:18px;margin-top:0}.hero-note{display:flex;justify-content:space-between;gap:20px;padding:6px 4px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}.column{border-top:1px solid var(--line);padding:20px 0}.column p{font-size:17px;color:var(--muted);margin-top:9px}.feature{display:grid;grid-template-columns:90px 1fr;align-items:start;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.feature .index{color:var(--green);font:700 27px Arial}.feature p{color:var(--muted);font-size:16px;margin-top:6px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:12px 0}.metric{border-top:1px solid #76cba5;padding:22px 0}.value{font-size:clamp(38px,5vw,64px);line-height:1.1;letter-spacing:-.05em;font-weight:700;color:var(--green)}.metric h3{margin:6px 0}.metric p{font-size:14px;color:var(--muted)}
+.bars{display:grid;gap:22px;margin:10px 0}.bar-row{display:grid;grid-template-columns:minmax(200px,1fr) 2fr 80px;align-items:center;gap:16px}.track{height:19px;background:#26393e;border-radius:2px;overflow:hidden}.fill{height:100%;background:var(--green)}.ratio{font-weight:bold;color:var(--green);text-align:right}
+.callout{border-left:3px solid var(--green);padding:13px 20px;background:#14252a;font-size:17px}.quote{font-size:clamp(24px,4vw,46px);line-height:1.17;letter-spacing:-.03em;border-left:3px solid var(--green);padding:0 24px}.flow{width:100%;border-radius:14px}.pill{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--green);border:1px solid #527e70;padding:5px 10px;border-radius:4px}.footer{max-width:var(--max);margin:auto;padding:30px 34px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;font-size:12px}
+@media(max-width:720px){.slide{min-height:0;padding:52px 22px 44px}.num{right:22px;top:28px}.grid,.metrics{grid-template-columns:1fr;gap:14px}.bar-row{grid-template-columns:1fr 62px;gap:5px}.bar-row label{grid-column:1/-1}.nav strong{display:none}.hero-note{display:block}.footer{display:block}.feature{grid-template-columns:45px 1fr}}
+@media print{@page{size:A4 landscape;margin:0}html,body{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav,.footer{display:none}.slide{width:297mm;height:210mm;min-height:210mm;max-width:none;margin:0;padding:18mm 18mm 15mm;page-break-after:always;break-inside:avoid;border:0;gap:15px}.slide:last-of-type{page-break-after:auto}.num{top:13mm;right:18mm}.hero{margin:auto 0;width:100%} h2{font-size:43px}.lead{font-size:19px}.metrics{gap:24px}.metric{padding:15px 0}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Presentation navigation"><strong>Research overview</strong><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#scale">Scale</a><a href="#evidence">Evidence</a><a href="#quality">Quality</a><a href="#agentic">Agentic engineering</a><a href="#status">Status</a></nav>
+<main>
+<section class="slide" id="cover" aria-label="Cover">
+  <span class="kicker">Technical presentation</span>
+  <img class="hero" src="../assets/cover.svg" alt="Narrative Discovery Research with an illustrative network of story signals">
+  <div class="hero-note"><span>Working local prototype · Independent research project</span><span>December 2026</span></div>
+</section>
+<section class="slide" id="problem">
+  <span class="num">01 / 07</span><span class="kicker">Research question</span>
+  <h2>What makes the next story worth watching?</h2>
+  <p class="quote">A title can be loved for very different reasons. Discover stories that satisfy those reasons.</p>
+  <div class="grid">
+    <div class="column"><h3>Conventional signals</h3><p>Shared genre, title metadata or popularity can surface superficially similar works that offer a different viewing experience.</p></div>
+    <div class="column"><h3>Research direction</h3><p>Evaluate thematic, structural and emotional relationships across languages, countries and formats without requiring viewing history.</p></div>
+  </div>
+</section>
+<section class="slide" id="approach">
+  <span class="num">02 / 07</span><span class="kicker">Conceptual architecture</span>
+  <h2>From catalog evidence to narrative discovery</h2>
+  <p class="lead">A conceptual multi-stage workflow separates record integrity, retrieval, ranking and evaluation.</p>
+  <img class="flow" src="../assets/research-flow.svg" alt="Five general stages from catalog evidence to discovery">
+  <div class="grid">
+    <div><h3>Content-to-content</h3><p class="muted">No personal watch history is required for discovery.</p></div>
+    <div><h3>Reproducible research</h3><p class="muted">Isolated experiments and saved evidence inform decisions.</p></div>
+  </div>
+  <p class="small">General research responsibilities only. Private implementation, scoring logic and model instructions are withheld.</p>
+</section>
+<section class="slide" id="scale">
+  <span class="num">03 / 07</span><span class="kicker">Historical research scale</span>
+  <h2>A broad catalog and a focused evaluation base</h2>
+  <div class="metrics">
+    <div class="metric"><div class="value">380k+</div><h3>Catalog inventory</h3><p>Merged local title records in a historical snapshot.</p></div>
+    <div class="metric"><div class="value">31k+</div><h3>Prepared sources</h3><p>Historical precomputed recommendation reference coverage.</p></div>
+    <div class="metric"><div class="value">1,200</div><h3>Benchmark sources</h3><p>Curated inventory of source titles for research.</p></div>
+  </div>
+  <p class="callout">These are different measurement scopes, not active users, equivalent coverage, or validated quality across the full catalog.</p>
+</section>
+<section class="slide" id="evidence">
+  <span class="num">04 / 07</span><span class="kicker">Selected internal experiments</span>
+  <h2>Measured results guide iteration</h2>
+  <div class="bars">
+    <div class="bar-row"><label>Search identity ranked first</label><div class="track" role="img" aria-label="80 of 81"><div class="fill" style="width:98.765%"></div></div><span class="ratio">80/81</span></div>
+    <div class="bar-row"><label>Precomputed ranking preferred</label><div class="track" role="img" aria-label="44 of 48"><div class="fill" style="width:91.667%"></div></div><span class="ratio">44/48</span></div>
+  </div>
+  <div class="grid">
+    <div class="column"><h3>Search test</h3><p>Selected owner-diagnostic queries in an isolated preview. The expected title ranked first in 80 cases.</p></div>
+    <div class="column"><h3>Recommendation comparison</h3><p>48 offline head-to-head cases. A majority of three model reviewers preferred the precomputed approach in 44 cases.</p></div>
+  </div>
+  <p class="small">Different tests and denominators. Selected internal results, not full-catalog accuracy, human validation, or live traffic.</p>
+</section>
+<section class="slide" id="quality">
+  <span class="num">05 / 07</span><span class="kicker">Evaluation framework</span>
+  <h2>Coverage and quality require separate evidence</h2>
+  <div class="feature"><span class="index">01</span><div><h3>Inventory</h3><p>Distinct title identities after reconciliation.</p></div></div>
+  <div class="feature"><span class="index">02</span><div><h3>Search access</h3><p>Retrieve the intended identity from a plausible query.</p></div></div>
+  <div class="feature"><span class="index">03</span><div><h3>Presentation integrity</h3><p>Assess record accuracy and completeness separately.</p></div></div>
+  <div class="feature"><span class="index">04</span><div><h3>Recommendation quality</h3><p>Blind comparisons and regression analysis assess viewing experience and list value.</p></div></div>
+  <p class="small">A new frozen test pack contains 60 source titles and 300 candidate cards. Preparation is complete; full evaluation remains in progress.</p>
+</section>
+<section class="slide" id="agentic">
+  <span class="num">06 / 07</span><span class="kicker">Agentic engineering</span>
+  <h2>One developer, a structured engineering workflow</h2>
+  <div class="grid">
+    <div class="column"><h3>Implementation</h3><p>Build isolated changes, automate data validation, and write reproducible tests.</p></div>
+    <div class="column"><h3>Independent review</h3><p>Challenge experimental assumptions and inspect evidence before accepting results.</p></div>
+    <div class="column"><h3>Failure analysis</h3><p>Identify whether errors come from retrieval, ranking, identity, or presentation.</p></div>
+    <div class="column"><h3>Continuous development</h3><p>Use agentic tools to expand regression coverage and test future methods under bounded compute budgets.</p></div>
+  </div>
+  <p class="callout">The developer controls acceptance, spending, and publication. Model-generated assessments remain distinguishable from human judgments.</p>
+</section>
+<section class="slide" id="status">
+  <span class="num">07 / 07</span><span class="kicker">Current stage and priorities</span>
+  <span class="pill">Pre-release research</span>
+  <h2>Build reliable discovery before broad release</h2>
+  <div class="feature"><span class="index">01</span><div><h3>Improve fallback relevance</h3><p>Run controlled retrieval and ranking experiments without weakening established matches.</p></div></div>
+  <div class="feature"><span class="index">02</span><div><h3>Expand reliable coverage</h3><p>Enrich records, validate new representations, and track inventory separately from recommendation quality.</p></div></div>
+  <div class="feature"><span class="index">03</span><div><h3>Strengthen evaluation tooling</h3><p>Use agentic assistance for regression harnesses, reproducible audits and technical review.</p></div></div>
+  <p class="small">Working local prototype. Independent, pre-revenue development. No public usage or revenue figures are claimed. All figures in this overview are selected historical internal evidence.</p>
+</section>
+</main>
+<footer class="footer"><span>Narrative Discovery Research</span><a href="research-evidence.md">Evidence and limitations</a></footer>
+</body>
+</html>
